@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # commits pushed by the refresh workflow's token do not trigger "push", so redeploy explicitly
+  workflow_run:
+    workflows: ["Refresh real data (IDMC · CHIRPS · geoBoundaries)"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,6 +21,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

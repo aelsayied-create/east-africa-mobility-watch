@@ -2,7 +2,7 @@
 
 An interactive web map of **displacement × climate hazards** across the eight IGAD member states, built on **real open data** and an end-to-end geospatial workflow: automated data ingestion from public APIs, a Python processing pipeline (vector + raster), a Leaflet web map with an EAHW-style layer catalogue, charts and a guided story, unit tests, Docker packaging and CI/CD to GitHub Pages.
 
-> ✅ **Real data.** Displacement figures come from the IDMC Internal Displacement Updates (preliminary, event-based figures that IDMC later validates), rainfall from CHIRPS v2.0, admin-1 boundaries from geoBoundaries. The window is the last 12 complete months and refreshes monthly. This is a portfolio sample, **not an official ICPAC/IGAD product**.
+> ✅ **Real data.** Displacement figures come from the IDMC Internal Displacement Updates (preliminary, event-based figures that IDMC later validates), rainfall from CHIRPS v3.0, admin-1 boundaries from geoBoundaries. The window is the last 12 complete months and refreshes monthly. This is a portfolio sample, **not an official ICPAC/IGAD product**.
 
 > 💼 **About my production work.** My real production dashboards for Riyadh Municipality run on Netlify behind password protection, because they belong to my employer. I can demonstrate them live during an interview.
 
@@ -56,7 +56,7 @@ docker run -p 8080:80 eamw-demo           # open http://localhost:8080
 
 ## Data sources
 - Displacement: [IDMC](https://www.internal-displacement.org/) Internal Displacement Updates (IDU), CC BY-IGO
-- Rainfall: [CHIRPS v2.0](https://www.chc.ucsb.edu/data/chirps), UCSB Climate Hazards Center
+- Rainfall: [CHIRPS v3.0](https://www.chc.ucsb.edu/data/chirps3), UCSB Climate Hazards Center (moved from v2.0 in Dec 2026, when CHC announced the end of v2 production; the 1991–2020 normal is recomputed from v3 so observations and normal come from the same product)
 - Admin-1 boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen
 - Country boundaries: [Natural Earth](https://www.naturalearthdata.com/) (public domain)
 - Basemaps: Esri World Light Gray Canvas & World Imagery, © OpenStreetMap contributors

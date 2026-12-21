@@ -5,7 +5,7 @@ Inputs  (data/raw/, refreshed monthly by scripts/fetch_real_data.py in CI):
   idu_igad.csv              IDMC Internal Displacement Updates, IGAD, last 12 months
   igad_adm1.geojson         geoBoundaries ADM1
   igad_countries.geojson    Natural Earth country outlines
-  chirps_window.npz         CHIRPS monthly rainfall + 1991-2020 normal, 0.1 deg grid
+  chirps_window.npz         CHIRPS (v3.0) monthly rainfall + 1991-2020 normal, 0.1 deg grid
 
 Steps
   1. Validate the event table (country, hazard, month, figure, coordinates).
@@ -187,7 +187,8 @@ def main():
         "rain": rain,
         "meta": {"records": len(events), "rejected": rejected, "located": located,
                  "fetched": sources.get("fetched"), "built": date.today().isoformat(),
-                 "source": "IDMC Internal Displacement Updates (IDU); CHIRPS v2.0; geoBoundaries"},
+                 "source": "IDMC Internal Displacement Updates (IDU); "
+                           + sources.get("rain", "CHIRPS v2.0 Africa monthly") + "; geoBoundaries"},
     }, separators=(",", ":")))
     (OUT / "igad_countries.geojson").write_text(json.dumps(
         {"type": "FeatureCollection", "features": countries}, separators=(",", ":")))
